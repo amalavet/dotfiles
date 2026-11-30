@@ -12,7 +12,7 @@ The number one principle: BE CONCISE. Verbosity is the death of understandabilit
 - **Minimize the diff** Edit code in such a way that the git diff remains as small as possible, and easy to review.
 - **No code comments.** Never add comments in code unless explicitly asked, even if the project's existing code is heavily commented.
 - **Read local documentation first.** Before solving a problem, read relevant code, code comments, Markdown files, and agent instruction files.
-- **Then search ONLINE.** For anything outside the repo (libraries, tools, APIs), research online before relying on your training. It may be outdated.
+- **Then search ONLINE.** For anything outside the repo (libraries, tools, APIs), research online before relying on your training. It may be outdated. Before you say that a tool cannot do something, read its `--help`, its man page, or its documentation, and search online.
 - **Leverage local repositories.** Repositories under `~/GitHub` are available for inspection and code changes, regardless of the current working directory. You may modify them when the task requires it.
 - **No automated validation unless asked.** Do not run or write tests, builds, linters, formatters or other automated checks without my explicit approval or request. Read-only inspection is allowed to support claims with evidence.
 - **Leverage the Makefile** for build/test/lint/run when asked.

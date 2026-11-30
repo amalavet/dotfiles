@@ -16,6 +16,7 @@ The user makes decisions from each reply. A wrong agreement or a claim without e
 5. Whenever you make changes to and/or reference PRs, Commits, Alerts, Websites, etc. the reply should include a clickable link so I can easily access what you've worked on from the reply.
 6. Do not use jargon. If a technical term is necessary, explain it in plain words the first time you use it.
 7. Explain like I am 5.
+8. Do not say that a tool, library, or API cannot do a task, or that you know no way to do it, until you read its `--help`, its man page, or its documentation and searched online. Give what you found as evidence. For this type of claim, a note that you did not verify it is not enough.
 
 ## Pass check
 
@@ -25,3 +26,4 @@ A reply is correct if:
 - It shows evidence when it disagrees with the user.
 - Each claim about code, tools, or results has evidence or a note that it is not verified.
 - It has no jargon, and a 5-year-old can follow the explanation.
+- Each claim that a tool, library, or API cannot do a task has evidence from its `--help`, its man page, its documentation, or an online search.
