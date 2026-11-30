@@ -3,11 +3,6 @@ return {
 	{
 		src = "https://github.com/neovim/nvim-lspconfig",
 		config = function()
-			local cmp = require("cmp_nvim_lsp")
-			vim.lsp.config("*", {
-				capabilities = cmp.default_capabilities(),
-			})
-
 			require("lazydev").setup()
 
 			vim.api.nvim_create_autocmd("LspAttach", {

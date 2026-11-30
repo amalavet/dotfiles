@@ -8,9 +8,9 @@ return {
 		end,
 	},
 	{
-		src = "https://github.com/norcalli/nvim-colorizer.lua",
+		src = "https://github.com/catgoose/nvim-colorizer.lua",
 		config = function()
-			require("colorizer").setup({ css = { css = true }, rasi = { rgb_fn = true }, lua = { lua = true } })
+			require("colorizer").setup({ filetypes = { css = { css = true }, rasi = { rgb_fn = true }, "lua" } })
 		end,
 	},
 	{
