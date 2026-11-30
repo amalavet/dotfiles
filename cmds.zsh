@@ -229,6 +229,11 @@ function :u() {
     npm update -g
     echo "\033[0;34mUpdating gh extensions...\033[0m"
     gh extension upgrade --all
+    echo  "\033[0;34mUpdating herdr...\033[0m"
+    herdr update
+    echo  "\033[0;34mUpdating pi...\033[0m"
+    pi update
+    pi update --extensions
     echo "\033[0;34mUpdating macOS...\033[0m"
     softwareupdate -ia
     echo "\033[0;32mDone.\033[0m"
