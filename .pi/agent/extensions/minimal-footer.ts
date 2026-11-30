@@ -51,7 +51,8 @@ export default function (pi: ExtensionAPI) {
             `$${cost.toFixed(2)}`,
             `${contextPercent}/${formatTokens(contextWindow)}`,
             model,
-          ];
+            footerData.getExtensionStatuses().get("fast"),
+          ].filter(Boolean);
           return wrapTextWithAnsi(theme.fg("dim", segments.join("  ")), width);
         },
       };

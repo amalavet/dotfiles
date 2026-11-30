@@ -18,6 +18,9 @@ nvim/lazy-lock.json
 !/.pi/agent/
 /.pi/agent/*
 !/.pi/agent/AGENTS.md
+!/.pi/agent/configs/
+/.pi/agent/configs/*
+!/.pi/agent/configs/fast.json
 !/.pi/agent/extensions/
 /.pi/agent/extensions/pi-permission-system/logs/
 !/.pi/agent/keybindings.json

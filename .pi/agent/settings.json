@@ -31,7 +31,6 @@
       ]
     },
     "npm:@oipsanthony/pi-session-title",
-    "npm:@benvargas/pi-openai-fast",
     "npm:pi-esc-steer",
     {
       "source": "git:github.com/redhat-et/ripwire@v0.6.5",
@@ -46,9 +45,10 @@
     "npm:@aliou/pi-processes",
     "npm:@tintinweb/pi-tasks",
     "npm:@gotgenes/pi-permission-system",
-    "npm:pi-permission-explain"
+    "npm:pi-permission-explain",
+    "npm:@nicknisi/pi-fast"
   ],
-  "lastChangelogVersion": "1.6.0",
+  "lastChangelogVersion": "1.7.0",
   "terminal": {
     "hyperlinks": true,
     "showImages": false
@@ -64,8 +64,9 @@
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
     "{\"source\":\"npm:@tintinweb/pi-tasks\",\"scope\":\"user\"}": "0.9.1",
-    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "42.2.0",
-    "{\"source\":\"npm:@aliou/pi-processes\",\"scope\":\"user\"}": "0.13.8"
+    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "46.1.0",
+    "{\"source\":\"npm:@aliou/pi-processes\",\"scope\":\"user\"}": "0.13.9",
+    "{\"source\":\"npm:@nicknisi/pi-fast\",\"scope\":\"user\"}": "0.5.0"
   },
   "warnings": {
     "anthropicExtraUsage": false
