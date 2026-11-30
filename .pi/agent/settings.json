@@ -46,7 +46,8 @@
     "npm:@tintinweb/pi-tasks",
     "npm:@gotgenes/pi-permission-system",
     "npm:pi-permission-explain",
-    "npm:@nicknisi/pi-fast"
+    "npm:@nicknisi/pi-fast",
+    "npm:pi-polish"
   ],
   "lastChangelogVersion": "1.7.0",
   "terminal": {

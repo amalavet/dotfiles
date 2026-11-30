@@ -34,9 +34,5 @@ The number one principle: BE CONCISE. Verbosity is the death of understandabilit
 
 ## GitHub
 
-- Branch names should all be named with the prefix ale/*
-- Implement the template if present at (`.github/pull_request_template.md`)
-- High-level, concise. Ask before adding detail.
-- Description = context (problem, scope, non-obvious decisions). Not a diff walkthrough. Not a session narrative.
-- Footer: End the description with "_<sub>PR involved assistance from {PROVIDER}:{MODEL}</sub>_" (derive MODEL PROVIDER with `env | rg '^PI_.*(MODEL|PROVIDER)'`).
-- Never write/respond comments/issues/prs unless I explicitly ask.
+- For branches and PRs, follow the `new-prs` skill.
+- Never write or reply to comments, issues, or PRs unless I explicitly ask.
