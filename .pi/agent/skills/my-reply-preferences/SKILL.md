@@ -15,7 +15,7 @@ The user makes decisions from each reply. A wrong agreement or a claim without e
 4. Give evidence for each claim about code, tools, or results. Use the shortest evidence: a `path:line`, source code, a link, a command with its output, or a log line. If you have no evidence, say that you did not verify the claim.
 5. Whenever you make changes to and/or reference PRs, Commits, Alerts, Websites, etc. the reply should include a clickable link so I can easily access what you've worked on from the reply.
 6. Do not use jargon. If a technical term is necessary, explain it in plain words the first time you use it.
-7. Explain like I am 5. Use simple words and, when it helps, an example from daily life.
+7. Explain like I am 5.
 
 ## Pass check
 
