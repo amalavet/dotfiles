@@ -23,7 +23,6 @@ return {
 					proto = { "buf" },
 					terraform = { "terraform_fmt" },
 					svelte = { "prettier" },
-					ruby = { "rubyfmt" },
 					vue = { "prettierd" },
 					solidity = { "solidity" },
 					cue = { "cue_fmt" },

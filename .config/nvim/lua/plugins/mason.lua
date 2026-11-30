@@ -36,6 +36,7 @@ return {
 						"goimports",
 						"gofumpt",
 						"golangci-lint-langserver",
+                        "golines",
 						-- Docker
 						"dockerfile-language-server",
 						"docker-compose-language-service",
@@ -47,7 +48,7 @@ return {
 					}
 					for _, tool in ipairs(ensure_installed) do
 						local tool_name = type(tool) == "string" and tool or tool[1]
-						local installed = require("mason-registry").is_installed(tool_name)
+						local installed = require("mason-registry").is_installe(tool_name)
 						if not installed then
 							if type(tool) == "string" then
 								vim.cmd("MasonInstall " .. tool)
