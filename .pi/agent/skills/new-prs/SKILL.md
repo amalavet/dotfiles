@@ -17,7 +17,7 @@ description: Rules for GitHub branches and pull requests (PRs). Covers branch na
 - Do not walk through the diff. Do not tell the story of the session.
 - Use plain words. If you must use a technical term, explain it the first time.
 - In a stack of PRs, do not write "stacked on X". Reference another PR only when the reader needs it.
-- End the description with this footer: `_<sub>PR involved assistance from {PROVIDER}:{MODEL}</sub>_`. Get the values from `PI_PROVIDER` and `PI_MODEL` (`env | rg '^PI_.*(MODEL|PROVIDER)'`).
+- End the description with this comment: `<!-- PR involved assistance from {PROVIDER}:{MODEL} -->`. Get the values from `PI_PROVIDER` and `PI_MODEL` (`env | rg '^PI_.*(MODEL|PROVIDER)'`).
 
 ## Reply
 
