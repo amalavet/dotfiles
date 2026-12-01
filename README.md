@@ -31,8 +31,8 @@ Neovim sends files and selected text to Pi through Sidekick.
 When both tools share a Herdr tab, Neovim can open files that Pi changes through its `edit` and `write` tools.
 Test commands use a separate Herdr pane, or an embedded terminal outside Herdr.
 
-Inside Herdr, Alacritty file links open in a Neovim pane in the current workspace.
-Web links open in the browser.
+Inside Herdr, Ctrl-click a `file://` link to open it in a Neovim pane in the current workspace.
+Ctrl-click a web link to open it in the browser.
 
 ### Common shortcuts
 
