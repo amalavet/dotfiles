@@ -1,0 +1,15 @@
+id = "alejandromalavet.nvim-open"
+name = "Nvim Open"
+version = "0.1.0"
+min_herdr_version = "0.9.1"
+
+[[actions]]
+id = "open"
+title = "Open in nvim"
+command = ["./open-in-nvim"]
+
+[[link_handlers]]
+id = "file"
+title = "Open in nvim"
+pattern = "^file://"
+action = "open"

@@ -1,0 +1,27 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+
+target="${HERDR_PLUGIN_CLICKED_URL#file://}"
+target="${target#localhost}"
+target="${target%%\?*}"
+line="" col=1
+if [[ "$target" =~ ':([0-9]+):([0-9]+)$' ]]; then
+    line=$match[1] col=$match[2] target="${target%:*:*}"
+elif [[ "$target" =~ ':([0-9]+)$' ]]; then
+    line=$match[1] target="${target%:*}"
+fi
+target=$(printf '%b' "${target//\%/\\x}")
+
+cmds="'stopinsert', 'edit ' .. fnameescape('${target//\'/\'\'}')"
+[[ -n "$line" ]] && cmds="$cmds, 'call cursor($line, $col)'"
+
+for tab in $(herdr tab list --workspace "$HERDR_WORKSPACE_ID" | jq -r '.result.tabs[].tab_id'); do
+    sock="/tmp/nvim-herdr-${tab//[^[:alnum:]]/_}.sock"
+    if [[ -S "$sock" ]] && nvim --server "$sock" --remote-expr "execute([$cmds])" >/dev/null 2>&1; then
+        herdr tab focus "$tab" >/dev/null
+        exit 0
+    fi
+done
+
+echo "nvim-open: no nvim in workspace $HERDR_WORKSPACE_ID" >&2
+exit 1

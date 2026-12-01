@@ -11,8 +11,7 @@ nvim/lazy-lock.json
 !/.config/herdr/plugins/
 /.config/herdr/plugins/*
 !/.config/herdr/plugins/config/
-!/.config/herdr/plugin-open-hints/
-!/.config/herdr/plugin-open-hints/**
+!/.config/herdr/plugin-nvim-open/
 **/__pycache__/**
 /.pi/*
 !/.pi/agent/

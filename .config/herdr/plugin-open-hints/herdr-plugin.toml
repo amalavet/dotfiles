@@ -1,6 +1,0 @@
-id = "alejandromalavet.open-hints"
-name = "Open Hints"
-version = "0.1.0"
-min_herdr_version = "0.8.0"
-description = "Open a clicked link or file path in nvim"
-platforms = ["linux", "macos"]
