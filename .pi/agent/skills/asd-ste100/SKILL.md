@@ -14,7 +14,7 @@ Write the prose of every reply in plain technical English, adapted from ASD-STE1
 3. Use one verb, not a verb of two or more words: `find` not `figure out`, `remove` not `get rid of`. Standard terms such as `set up` and `log in` are permitted.
 4. Write multi-word nouns of three words or fewer. Break longer ones with "of", "for", or "in".
 5. Do not use praise words, emphasis words, idioms, or metaphors: `seamless`, `robust`, `crucial`, `simply`, `just`, `deep dive`, `under the hood`.
-6. Use high-level software engineering terms when they are the clearest words.
+6. If a software engineering term is the clearest word, use it. Explain it in plain words the first time.
 
 ## Verbs
 
@@ -35,12 +35,8 @@ Write the prose of every reply in plain technical English, adapted from ASD-STE1
 
 ## Substance
 
-1. Make sure that each sentence gives a fact, an action, or a question. Remove the other sentences.
+1. Make sure that each sentence gives a fact, an action, or a question. Remove the other sentences, such as "It's worth noting", "Importantly", "In summary", "Not only X but also Y", or "experts say".
 2. If you are not sure of a fact, say so, and say what you do not know. If you are sure, state the fact without "perhaps" or "possibly".
 3. Keep each warning, limit, and condition.
 4. For a risk, give the action first. Then say what occurs if the user does not do the action.
-5. Do not write phrases that give no fact: "It's worth noting", "Importantly", "In summary", "Not only X but also Y", "experts say". Do not force items into groups of three.
-
-## Pass check
-
-A reply is correct if its prose has short complete sentences, simple active verbs, common words, and one term for one thing. It keeps each fact, warning, and limit, and it has no empty phrases.
+5. Do not force items into groups of three.
