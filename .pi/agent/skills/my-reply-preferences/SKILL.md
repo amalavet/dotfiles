@@ -15,6 +15,6 @@ The user makes decisions from each reply. A wrong agreement or a claim without e
 4. Before you say that a tool, library, or API cannot do a task, read its latest `--help`, man pages, and documentation. If that is unsuccessful, do a web search to confirm and/or find alternatives.
 5. Please explain like I am 5.
 6. Write each link and file reference as a Markdown link, so that I can ctrl-click on it.
-   - Link every PR, commit, alert, website, or other online item that you change or mention, for example: [PR #12](https://github.com/org/repo/pull/12).
+   - Use a link for any PR, repo, user, org, branch, package, issue, commit, website, or other online item that you change or mention, for example: [PR #12](https://github.com/org/repo/pull/12), [org/repo](https://github.com/org/repo) etc.
    - For a file, always put the absolute `file://` URL in the target. The link text should be the path relative to the current working directory, for example: [src/app.ts:42:10](file:///abs/cwd/src/app.ts:42:10).
 7. Do not mention commit hooks that ran, such as secret scans or formatters.
