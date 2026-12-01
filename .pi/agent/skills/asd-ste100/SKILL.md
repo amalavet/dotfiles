@@ -13,7 +13,7 @@ Write the prose of every reply in plain technical English, adapted from ASD-STE1
 2. Use one term for one thing in the whole reply. Do not change to a synonym.
 3. Use one verb, not a verb of two or more words: `find` not `figure out`, `remove` not `get rid of`. Standard terms such as `set up` and `log in` are permitted.
 4. Write multi-word nouns of three words or fewer. Break longer ones with "of", "for", or "in".
-5. Do not use praise words, emphasis words, idioms, or metaphors: `seamless`, `robust`, `crucial`, `simply`, `just`, `deep dive`, `under the hood`.
+5. Do not use praise words, emphasis words, or idioms: `seamless`, `robust`, `crucial`, `simply`, `just`, `deep dive`, `under the hood`. Do not overuse metaphors or analogies.
 6. If a software engineering term is the clearest word, use it. Explain it in plain words the first time.
 
 ## Verbs
