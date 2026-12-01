@@ -23,7 +23,7 @@ local function harpoon_add(path)
 		end
 	end
 	list.items, list._length = items, #items
-	vim.cmd("doautocmd User")
+	vim.cmd("doautocmd User HarpoonChanged")
 end
 
 function _G.PiFollowOpen(path)

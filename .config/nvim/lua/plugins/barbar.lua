@@ -64,7 +64,11 @@ return {
 				render.update(true)
 			end
 
-			vim.api.nvim_create_autocmd({ "BufEnter", "BufAdd", "BufLeave", "User" }, {
+			vim.api.nvim_create_autocmd({ "BufEnter", "BufAdd", "BufLeave" }, {
+				callback = function() vim.schedule(refresh_all_harpoon_tabs) end,
+			})
+			vim.api.nvim_create_autocmd("User", {
+				pattern = "HarpoonChanged",
 				callback = refresh_all_harpoon_tabs,
 			})
 

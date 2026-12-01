@@ -19,7 +19,7 @@ return {
 
 			vim.keymap.set("n", "<leader>pa", function()
 				harpoon:list():add()
-				vim.cmd(":do User")
+				vim.cmd(":do User HarpoonChanged")
 			end, { desc = "Harpoon: Add file" })
 			vim.keymap.set("n", "<leader>pv", function()
 				harpoon.ui:toggle_quick_menu(harpoon:list())
