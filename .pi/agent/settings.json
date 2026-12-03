@@ -49,6 +49,9 @@
     "npm:@nicknisi/pi-fast",
     "npm:pi-polish"
   ],
+  "skills": [
+    "~/GitHub/all-staff-skills/ui-engineering-library/grafana-ui-component-usage"
+  ],
   "lastChangelogVersion": "1.7.0",
   "terminal": {
     "hyperlinks": true,
