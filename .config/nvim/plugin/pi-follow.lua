@@ -8,31 +8,13 @@ if not pcall(vim.fn.serverstart, sock) then
 	pcall(vim.fn.serverstart, sock)
 end
 
-local function harpoon_add(path)
-	local ok, harpoon = pcall(require, "harpoon")
-	if not ok then
-		return
-	end
-	local list = harpoon:list()
-	local item = list.config.create_list_item(list.config, vim.fn.fnamemodify(path, ":."))
-	local items = { item }
-	for i = 1, list._length do
-		local v = list.items[i]
-		if v and #items < 9 and not list.config.equals(v, item) then
-			table.insert(items, v)
-		end
-	end
-	list.items, list._length = items, #items
-	vim.cmd("doautocmd User HarpoonChanged")
-end
-
 function _G.PiFollowOpen(path)
 	if vim.g.pi_follow == false then
 		return
 	end
 	vim.schedule(function()
 		vim.cmd("checktime")
-		pcall(harpoon_add, path)
+		pcall(require("lib.harpoon").add_to_top, path)
 	end)
 end
 

@@ -8,7 +8,7 @@ return {
 
 			vim.api.nvim_create_autocmd({ "VimEnter" }, {
 				callback = function()
-					local ensure_installed = {
+					require("lib.mason").ensure_installed({
 						-- Yaml
 						"yamlfmt",
 						"yaml-language-server",
@@ -45,18 +45,7 @@ return {
 						"shfmt",
 						-- Terraform
 						"terraform-ls",
-					}
-					for _, tool in ipairs(ensure_installed) do
-						local tool_name = type(tool) == "string" and tool or tool[1]
-						local installed = require("mason-registry").is_installed(tool_name)
-						if not installed then
-							if type(tool) == "string" then
-								vim.cmd("MasonInstall " .. tool)
-							else
-								vim.cmd(string.format("MasonInstall %s@%s", tool[1], tool.version))
-							end
-						end
-					end
+					})
 				end,
 			})
 		end,

@@ -27,4 +27,19 @@ function M.esc_to_sidebar_then_quit(ev)
 	end)
 end
 
+function M.focus_diff_on_history_select(ev)
+	local session = require("codediff").get_session(ev.data.tabpage)
+	if not session or session.mode ~= "history" or not session.explorer then
+		return
+	end
+	if not vim.t[ev.data.tabpage].codediff_rendered then
+		vim.t[ev.data.tabpage].codediff_rendered = true
+		return
+	end
+	local diff = session.modified.winid
+	if vim.api.nvim_get_current_win() == session.explorer.winid and diff and vim.api.nvim_win_is_valid(diff) then
+		vim.api.nvim_set_current_win(diff)
+	end
+end
+
 return M

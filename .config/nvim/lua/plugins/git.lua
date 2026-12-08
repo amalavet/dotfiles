@@ -7,6 +7,7 @@ return {
 		end,
 	},
 	{
+
 		src = "https://github.com/esmuellert/codediff.nvim",
 		config = function()
 			vim.keymap.set("n", "<leader>df", "<cmd>CodeDiff -C .<CR>", { desc = "Git: Review changes" })
@@ -27,6 +28,7 @@ return {
 			local helpers = require("lib.codediff")
 			helpers.compact_history()
 			vim.api.nvim_create_autocmd("User", { pattern = "CodeDiffOpen", callback = helpers.esc_to_sidebar_then_quit })
+			vim.api.nvim_create_autocmd("User", { pattern = "CodeDiffRender", callback = helpers.focus_diff_on_history_select })
 		end,
 	},
 }

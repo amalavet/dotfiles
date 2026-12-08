@@ -5,17 +5,7 @@ return {
 		version = "harpoon2",
 		config = function()
 			local harpoon = require("harpoon")
-			harpoon:setup({
-					settings = {
-						key = function()
-							local common = vim.fn.system("git rev-parse --git-common-dir 2>/dev/null"):gsub("%s+$", "")
-							if vim.v.shell_error == 0 then
-								return vim.fn.fnamemodify(common, ":p:h:h")
-							end
-							return vim.uv.cwd()
-						end,
-					},
-				})
+			harpoon:setup({ settings = { key = require("lib.harpoon").repo_key } })
 
 			vim.keymap.set("n", "<leader>pa", function()
 				harpoon:list():add()
