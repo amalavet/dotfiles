@@ -1,5 +1,13 @@
 local M = {}
 
+local function initials(name)
+	local first, second = name:match("^(%S+)%s+(%S+)")
+	if first then
+		return vim.fn.strcharpart(first, 0, 1) .. vim.fn.strcharpart(second, 0, 1)
+	end
+	return vim.fn.strcharpart(name, 0, 2)
+end
+
 function M.compact_history()
 	local nodes = require("codediff.ui.history.nodes")
 	local prepare_node = nodes.prepare_node
@@ -11,6 +19,7 @@ function M.compact_history()
 		local sel = d.hash == commit and (single or not file)
 		local line = require("codediff.ui.lib.line")()
 		line:append(d.short_hash, sel and "CodeDiffExplorerSelected" or "Identifier")
+		line:append(" " .. initials(d.author or ""), sel and "CodeDiffExplorerSelected" or "Special")
 		line:append(" " .. d.subject, sel and "CodeDiffExplorerSelected" or "Normal")
 		return line
 	end)
