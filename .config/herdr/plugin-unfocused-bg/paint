@@ -1,0 +1,19 @@
+#!/usr/bin/env zsh
+set -euo pipefail
+
+panes=$(herdr pane list)
+tab=$(jq -r '.result.panes[] | select(.focused) | .tab_id' <<<"$panes")
+[[ -n "$tab" ]] || exit 0
+
+jq -r --arg tab "$tab" '.result.panes[] | select(.tab_id == $tab) | "\(.pane_id) \(.focused)"' <<<"$panes" |
+while read -r pane focused; do
+    pid=$(herdr pane process-info --pane "$pane" | jq -r '.result.process_info.shell_pid // empty') || continue
+    [[ -n "$pid" ]] || continue
+    tty="/dev/$(ps -o tty= -p "$pid" | tr -d ' ')"
+    [[ -w "$tty" ]] || continue
+    if [[ "$focused" == true ]]; then
+        printf '\e]111\e\\' >"$tty"
+    else
+        printf '\e]11;rgb:00/00/00\e\\' >"$tty"
+    fi
+done
