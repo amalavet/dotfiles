@@ -22,7 +22,7 @@ return {
 						toggle_explorer = false,
 						close_on_open_in_prev_tab = true,
 					},
-					explorer = { restore = "d" },
+					explorer = { restore = false },
 					history = { select = "<Plug>(codediff-history-select)" },
 				},
 			})
@@ -31,6 +31,7 @@ return {
 			helpers.compact_history()
 			vim.api.nvim_create_autocmd("User", { pattern = "CodeDiffOpen", callback = helpers.esc_to_sidebar_then_quit })
 			vim.api.nvim_create_autocmd("User", { pattern = "CodeDiffOpen", callback = helpers.history_preview })
+			vim.api.nvim_create_autocmd("User", { pattern = "CodeDiffOpen", callback = helpers.restore_with_enter })
 		end,
 	},
 }

@@ -67,4 +67,19 @@ function M.history_preview(ev)
 	end, { buffer = history.bufnr })
 end
 
+function M.restore_with_enter(ev)
+	if ev.data.mode ~= "explorer" then
+		return
+	end
+	local explorer = require("codediff.ui.lifecycle").get_panel_view(ev.data.tabpage)
+	vim.keymap.set("n", "d", function()
+		local confirm = vim.fn.confirm
+		rawset(vim.fn, "confirm", function(msg, choices, _, kind)
+			return confirm(msg, choices, 1, kind)
+		end)
+		pcall(require("codediff.ui.explorer.actions").restore_entry, explorer, explorer.tree)
+		rawset(vim.fn, "confirm", confirm)
+	end, { buffer = explorer.bufnr, nowait = true, desc = "Restore entry" })
+end
+
 return M
