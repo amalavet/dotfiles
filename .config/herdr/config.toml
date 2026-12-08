@@ -120,6 +120,8 @@ command = "herdr tab list --workspace $HERDR_ACTIVE_WORKSPACE_ID | jq -r '.resul
 
 [ui]
 pane_gaps = false
+pane_borders = "off"
+pane_scrollbars = false
 
 sidebar_start_collapsed = true
 sidebar_collapsed_mode = "hidden"
