@@ -12,6 +12,7 @@ nvim/lazy-lock.json
 /.config/herdr/plugins/*
 !/.config/herdr/plugins/config/
 !/.config/herdr/plugin-nvim-open/
+!/.config/herdr/plugin-unfocused-bg/
 **/__pycache__/**
 /.pi/*
 !/.pi/agent/
