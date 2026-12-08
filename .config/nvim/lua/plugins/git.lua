@@ -9,26 +9,24 @@ return {
 	{
 		src = "https://github.com/esmuellert/codediff.nvim",
 		config = function()
+			vim.keymap.set("n", "<leader>df", "<cmd>CodeDiff -C .<CR>", { desc = "Git: Review changes" })
+			vim.keymap.set("n", "<leader>dc", "<cmd>CodeDiff -C . history<CR>", { desc = "Git: Review commits" })
+
 			require("codediff").setup({
 				diff = { layout = "inline", compact = true },
 				explorer = { view_mode = "tree", focus_on_select = true },
+				history = { position = "left", view_mode = "tree" },
 				keymaps = {
 					view = {
 						toggle_explorer = false,
-						open_in_prev_tab = "<leader>df",
 						close_on_open_in_prev_tab = true,
 					},
 				},
 			})
-			vim.keymap.set("n", "<leader>df", function()
-				if not require("codediff").get_session() then
-					return vim.cmd("CodeDiff")
-				end
-				local buf, pos = vim.api.nvim_get_current_buf(), vim.api.nvim_win_get_cursor(0)
-				vim.cmd("tabclose")
-				vim.api.nvim_win_set_buf(0, buf)
-				vim.api.nvim_win_set_cursor(0, pos)
-			end, { desc = "Git: Toggle CodeDiff" })
+
+			local helpers = require("lib.codediff")
+			helpers.compact_history()
+			vim.api.nvim_create_autocmd("User", { pattern = "CodeDiffOpen", callback = helpers.esc_to_sidebar_then_quit })
 		end,
 	},
 }

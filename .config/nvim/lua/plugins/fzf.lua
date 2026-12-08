@@ -25,6 +25,7 @@ return {
 			end, { desc = "FZF: Find Files" })
 			vim.keymap.set("n", "<leader>fg", fzf.git_files, { desc = "FZF: Git Files" })
 			vim.keymap.set("n", "<leader>fb", fzf.buffers, { desc = "FZF: Buffers" })
+			vim.keymap.set("n", "<leader>gw", fzf.git_worktrees, { desc = "FZF: Git Worktrees" })
 			vim.keymap.set("n", "<leader>fh", fzf.help_tags, { desc = "FZF: Get Help" })
 			vim.keymap.set("n", "<leader>fk", fzf.keymaps, { desc = "FZF: Keymaps" })
 			vim.keymap.set("n", "<leader>fw", fzf.grep_cword, { desc = "FZF: Grep Current Word" })
