@@ -1,5 +1,36 @@
 #!/usr/bin/env zsh
 set -euo pipefail
+zmodload zsh/system
+
+state=$HERDR_PLUGIN_STATE_DIR
+black=$'\e]11;rgb:00/00/00\e\\'
+reset=$'\e]111\e\\'
+
+paint() {
+    local cache="$state/tty-${1//[^[:alnum:]]/_}" pid
+    if [[ ! -s $cache ]]; then
+        pid=$(herdr pane process-info --pane "$1" | jq -r '.result.process_info.shell_pid // empty') || return 0
+        [[ -n $pid ]] || return 0
+        print -r -- "/dev/$(ps -o tty= -p "$pid" | tr -d ' ')" >"$cache"
+    fi
+    local tty=$(<$cache)
+    [[ -w $tty ]] && printf %s "$2" >"$tty"
+    return 0
+}
+
+: >>"$state/lock"
+zsystem flock "$state/lock"
+
+if [[ $HERDR_PLUGIN_EVENT == pane.focused && ${HERDR_PLUGIN_EVENT_JSON:-} =~ '"pane_id":"([^"]+)"' ]]; then
+    pane=$match[1] last=""
+    [[ -f $state/focused ]] && last=$(<$state/focused)
+    print -r -- "$pane" >"$state/focused"
+    paint "$pane" "$reset"
+    [[ -n $last && $last != "$pane" ]] && paint "$last" "$black"
+    exit 0
+fi
+
+[[ $HERDR_PLUGIN_EVENT == startup ]] && rm -f "$state"/tty-*
 
 panes=$(herdr pane list)
 tab=$(jq -r '.result.panes[] | select(.focused) | .tab_id' <<<"$panes")
@@ -7,13 +38,10 @@ tab=$(jq -r '.result.panes[] | select(.focused) | .tab_id' <<<"$panes")
 
 jq -r --arg tab "$tab" '.result.panes[] | select(.tab_id == $tab) | "\(.pane_id) \(.focused)"' <<<"$panes" |
 while read -r pane focused; do
-    pid=$(herdr pane process-info --pane "$pane" | jq -r '.result.process_info.shell_pid // empty') || continue
-    [[ -n "$pid" ]] || continue
-    tty="/dev/$(ps -o tty= -p "$pid" | tr -d ' ')"
-    [[ -w "$tty" ]] || continue
     if [[ "$focused" == true ]]; then
-        printf '\e]111\e\\' >"$tty"
+        print -r -- "$pane" >"$state/focused"
+        paint "$pane" "$reset"
     else
-        printf '\e]11;rgb:00/00/00\e\\' >"$tty"
+        paint "$pane" "$black"
     fi
 done
