@@ -1,9 +1,9 @@
 local M = {}
 
 function M.repo_key()
-	local common = vim.fn.system("git rev-parse --git-common-dir 2>/dev/null"):gsub("%s+$", "")
+	local root = vim.fn.system("git rev-parse --show-toplevel 2>/dev/null"):gsub("%s+$", "")
 	if vim.v.shell_error == 0 then
-		return vim.fn.fnamemodify(common, ":p:h:h")
+		return root
 	end
 	return vim.uv.cwd()
 end

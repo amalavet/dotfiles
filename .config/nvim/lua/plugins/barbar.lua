@@ -13,7 +13,7 @@ return {
 			})
 
 			local helpers = require("lib.barbar")
-			vim.api.nvim_create_autocmd({ "BufEnter", "BufAdd", "BufLeave" }, {
+			vim.api.nvim_create_autocmd({ "BufEnter", "BufAdd", "BufLeave", "DirChanged" }, {
 				callback = function() vim.schedule(helpers.sync_harpoon_tabs) end,
 			})
 			vim.api.nvim_create_autocmd("User", {
