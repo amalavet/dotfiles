@@ -1,5 +1,4 @@
 {
-  "theme": "tokyonight-custom",
   "defaultProvider": "anthropic",
   "defaultModel": "claud-opus-5-5",
   "defaultThinkingLevel": "high",
