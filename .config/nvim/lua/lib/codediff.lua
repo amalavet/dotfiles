@@ -36,19 +36,35 @@ function M.esc_to_sidebar_then_quit(ev)
 	end)
 end
 
-function M.focus_diff_on_history_select(ev)
-	local session = require("codediff").get_session(ev.data.tabpage)
-	if not session or session.mode ~= "history" or not session.explorer then
+function M.history_preview(ev)
+	if ev.data.mode ~= "history" then
 		return
 	end
-	if not vim.t[ev.data.tabpage].codediff_rendered then
-		vim.t[ev.data.tabpage].codediff_rendered = true
-		return
+	local history = require("codediff.ui.lifecycle").get_panel_view(ev.data.tabpage)
+	local function file_under_cursor()
+		local node = history.tree and history.tree:get_node()
+		return node and node.data and node.data.type == "file" and node.data or nil
 	end
-	local diff = session.modified.winid
-	if vim.api.nvim_get_current_win() == session.explorer.winid and diff and vim.api.nvim_win_is_valid(diff) then
-		vim.api.nvim_set_current_win(diff)
-	end
+	vim.api.nvim_create_autocmd("CursorMoved", {
+		buffer = history.bufnr,
+		callback = function()
+			local file, selected = file_under_cursor(), history.data.current_selection or {}
+			if file and (file.path ~= selected.path or file.commit_hash ~= selected.commit_hash) then
+				history.on_file_select(file)
+			end
+		end,
+	})
+	vim.keymap.set("n", "<CR>", function()
+		local file = file_under_cursor()
+		if not file then
+			return vim.api.nvim_feedkeys(vim.keycode("<Plug>(codediff-history-select)"), "m", false)
+		end
+		history.on_file_select(file)
+		local diff = require("codediff").get_session(ev.data.tabpage).modified.winid
+		if diff and vim.api.nvim_win_is_valid(diff) then
+			vim.api.nvim_set_current_win(diff)
+		end
+	end, { buffer = history.bufnr })
 end
 
 return M

@@ -15,20 +15,22 @@ return {
 
 			require("codediff").setup({
 				diff = { layout = "inline", compact = true },
-				explorer = { view_mode = "tree", focus_on_select = true },
+				explorer = { view_mode = "tree", focus_on_select = true, auto_open_on_cursor = true },
 				history = { position = "left", view_mode = "tree" },
 				keymaps = {
 					view = {
 						toggle_explorer = false,
 						close_on_open_in_prev_tab = true,
 					},
+					explorer = { restore = "d" },
+					history = { select = "<Plug>(codediff-history-select)" },
 				},
 			})
 
 			local helpers = require("lib.codediff")
 			helpers.compact_history()
 			vim.api.nvim_create_autocmd("User", { pattern = "CodeDiffOpen", callback = helpers.esc_to_sidebar_then_quit })
-			vim.api.nvim_create_autocmd("User", { pattern = "CodeDiffRender", callback = helpers.focus_diff_on_history_select })
+			vim.api.nvim_create_autocmd("User", { pattern = "CodeDiffOpen", callback = helpers.history_preview })
 		end,
 	},
 }
