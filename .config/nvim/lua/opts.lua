@@ -11,7 +11,7 @@ vim.o.showmode = false
 vim.o.showcmd = false
 vim.o.hidden = true
 vim.o.foldmethod = "expr"
-vim.o.foldexpr = "nvim_treesitter#foldexpr()"
+vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
 vim.o.foldenable = false
 vim.o.clipboard = "unnamedplus"
 vim.opt.fillchars = { eob = " " }
