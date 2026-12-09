@@ -59,12 +59,13 @@ fi
 # Create .config directory if it doesn't exist
 # --------------------------------------------
 mkdir -p ~/.config
-export PATH="$HOME/.local/bin:$PATH"
 
 # GNU Stow for dotfiles management
 # --------------------------------
 install_packages stow
 stow .
+
+# Stow skips .zshrc, so source the shared one from ~/.zshrc
 grep -qxF 'source "$HOME/dotfiles/.zshrc"' ~/.zshrc 2>/dev/null || echo 'source "$HOME/dotfiles/.zshrc"' >>~/.zshrc
 
 # ASUS g14 repo (asusctl, rog-control-center, linux-g14)
@@ -95,8 +96,11 @@ if [[ "$OSTYPE" == "linux-gnu"* ]]; then
 elif [[ "$OSTYPE" == "darwin"* ]]; then
     install_packages gh
 fi
+
+# gh is also the Git credential helper (see .config/git/config)
 gh auth status &>/dev/null || gh auth login
 
+# Secret scanner for the pre-commit and pre-push hooks in .config/git/hooks
 install_packages betterleaks
 
 # 1Password (app + CLI, used for commit signing)
@@ -165,7 +169,7 @@ elif [[ "$OSTYPE" == "darwin"* ]]; then
 fi
 
 # Node.js / NPM / Yarn
-# -------
+# --------------------
 if [[ "$OSTYPE" == "linux-gnu"* ]]; then
     install_packages npm
 elif [[ "$OSTYPE" == "darwin"* ]]; then
@@ -184,6 +188,8 @@ if [[ "$OSTYPE" == "linux-gnu"* ]]; then
 elif [[ "$OSTYPE" == "darwin"* ]]; then
     npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 fi
+
+# Install the packages listed in .pi/agent/settings.json
 pi update --extensions
 
 # Ripwire (skills loaded via pi package in settings.json)
@@ -206,6 +212,8 @@ pyenv global 3.13
 
 # NeoVim
 # ------
+# ripgrep, fzf, fd: search tools for fzf-lua
+# tree-sitter-cli: builds the parsers that nvim-treesitter installs
 install_packages neovim ripgrep fzf fd tree-sitter-cli
 
 # Rust
@@ -215,6 +223,12 @@ install_packages rust
 # Herdr
 # -----
 curl -fsSL https://herdr.dev/install.sh | sh
+
+# The installer puts herdr in ~/.local/bin
+export PATH="$HOME/.local/bin:$PATH"
+
+# bun runs the sessionizer plugin
+# terminal-notifier sends Herdr notifications on macOS
 install_packages bun
 if [[ "$OSTYPE" == "darwin"* ]]; then
     install_packages terminal-notifier
@@ -225,7 +239,7 @@ herdr plugin install zap0xfce2/herdr-pane-restart --yes
 herdr integration install pi
 
 # Lazygit / Lazydocker
-# -------
+# --------------------
 install_packages lazygit lazydocker
 
 # jq
@@ -241,5 +255,5 @@ install_packages scooter
 install_packages fastfetch
 
 # Silicon (Code screenshot generator)
-# ---------
+# -----------------------------------
 install_packages silicon
