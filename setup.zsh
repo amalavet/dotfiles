@@ -65,6 +65,7 @@ export PATH="$HOME/.local/bin:$PATH"
 # --------------------------------
 install_packages stow
 stow .
+grep -qxF 'source "$HOME/dotfiles/.zshrc"' ~/.zshrc 2>/dev/null || echo 'source "$HOME/dotfiles/.zshrc"' >>~/.zshrc
 
 # ASUS g14 repo (asusctl, rog-control-center, linux-g14)
 # ------------------------------------------------------
