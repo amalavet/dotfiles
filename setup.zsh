@@ -163,6 +163,15 @@ fi
 
 # Node.js / NPM / Yarn
 # -------
+if [[ "$OSTYPE" == "linux-gnu"* ]]; then
+    install_packages npm
+elif [[ "$OSTYPE" == "darwin"* ]]; then
+    install_packages nvm
+    export NVM_DIR="$HOME/.nvm"
+    mkdir -p "$NVM_DIR"
+    source "$(brew --prefix nvm)/nvm.sh"
+    nvm install --lts
+fi
 install_packages yarn
 
 # Pi

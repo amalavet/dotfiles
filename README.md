@@ -119,7 +119,7 @@ It also creates Stow links, selects the Alacritty settings, and installs Pi and 
 Review the script before use.
 It runs downloaded installers and changes your global Git editor to Neovim.
 On Arch, it can add the ASUS package repository and run a system upgrade.
-It expects `npm` to be available. Arch also requires `yay` and an initialized pacman keyring.
+Arch requires `yay` and an initialized pacman keyring.
 
 Run it from the repository directory:
 
@@ -132,7 +132,7 @@ The script asks before it installs all packages from [packages.txt](packages.txt
 That file records explicitly installed Arch packages. It is not a minimum dependency list.
 
 Use [setup.md](setup.md) for the remaining G14 hardware, graphics, boot, and Hyprland session steps.
-Install NVM and AeroSpace separately on macOS.
+Install AeroSpace separately on macOS.
 Use the [keyd instructions](.config/keyd/README.md) to install the Linux keyboard service.
 Stow does not install files into `/etc/keyd`.
 
