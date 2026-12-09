@@ -59,6 +59,7 @@ fi
 # Create .config directory if it doesn't exist
 # --------------------------------------------
 mkdir -p ~/.config
+export PATH="$HOME/.local/bin:$PATH"
 
 # GNU Stow for dotfiles management
 # --------------------------------
@@ -101,13 +102,9 @@ if [[ -z "$(git config --global --get core.hooksPath)" ]]; then
     git config --global core.hooksPath '~/.config/git/hooks'
 fi
 
-source ~/.zshrc
-
 # Curl
 # ----
 install_packages curl
-
-source ~/.zshrc
 
 # Alacritty
 # ---------
@@ -181,7 +178,6 @@ RIPWIRE_REPO=redhat-et/ripwire RIPWIRE_VERSION=v0.6.5 RIPWIRE_NO_ACTIVATE=1 RIPW
 # Go
 # --
 install_packages go
-source ~/.zshrc
 
 # Install Delve (Go Debugger)
 go install github.com/go-delve/delve/cmd/dlv@latest
@@ -191,7 +187,6 @@ go install github.com/go-delve/delve/cmd/dlv@latest
 install_packages pyenv
 pyenv install 3.13 -s
 pyenv global 3.13
-source ~/.zshrc
 
 # NeoVim
 # ------
@@ -229,5 +224,3 @@ install_packages fastfetch
 # Silicon (Code screenshot generator)
 # ---------
 install_packages silicon
-
-source ~/.zshrc
