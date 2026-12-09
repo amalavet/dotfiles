@@ -21,6 +21,7 @@ _darcs
 ^/COPYING
 
 # Custom
+.+\.sock
 keyboard
 cursor
 setup.zsh

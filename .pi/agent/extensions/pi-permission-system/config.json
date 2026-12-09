@@ -48,6 +48,8 @@
       "bash": "ask",
       "zsh": "ask",
       "*provisioning-api.sh*": "ask",
+      "stow *-D*": "deny",
+      "stow *--delete*": "deny",
 
       "git *": "ask",
       "git status *": "allow",
