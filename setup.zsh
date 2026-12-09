@@ -102,6 +102,10 @@ if [[ -z "$(git config --global --get core.hooksPath)" ]]; then
     git config --global core.hooksPath '~/.config/git/hooks'
 fi
 
+# 1Password (app + CLI, used for commit signing)
+# ----------------------------------------------
+install_packages 1password 1password-cli
+
 # Curl
 # ----
 install_packages curl
