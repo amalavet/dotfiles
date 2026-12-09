@@ -8,14 +8,14 @@ return {
 				"telescope",
 			})
 			local ignore_patterns = {
-				".svg",
+				"%.svg$",
 				"__pycache__/",
-				".git/",
-				".ttf",
-				".dot",
+				"%.git/",
+				"%.ttf$",
+				"%.dot$",
 				"node_modules/",
-				".DS_Store",
-				".svelte-kit",
+				"%.DS_Store",
+				"%.svelte%-kit",
 			}
 
 			vim.keymap.set("n", "<leader>ff", function()
