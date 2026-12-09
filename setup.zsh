@@ -98,9 +98,6 @@ fi
 gh auth status &>/dev/null || gh auth login
 
 install_packages betterleaks
-if [[ -z "$(git config --global --get core.hooksPath)" ]]; then
-    git config --global core.hooksPath '~/.config/git/hooks'
-fi
 
 # 1Password (app + CLI, used for commit signing)
 # ----------------------------------------------
