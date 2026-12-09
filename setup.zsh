@@ -203,7 +203,7 @@ pyenv global 3.13
 
 # NeoVim
 # ------
-install_packages neovim ripgrep fzf fd
+install_packages neovim ripgrep fzf fd tree-sitter-cli
 
 # Rust
 # ----
