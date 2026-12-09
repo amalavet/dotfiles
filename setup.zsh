@@ -94,6 +94,7 @@ if [[ "$OSTYPE" == "linux-gnu"* ]]; then
 elif [[ "$OSTYPE" == "darwin"* ]]; then
     install_packages gh
 fi
+gh auth status &>/dev/null || gh auth login
 
 git config --global core.editor "nvim"
 
