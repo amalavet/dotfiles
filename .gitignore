@@ -20,6 +20,7 @@
 !/.pi/agent/configs/fast.json
 !/.pi/agent/extensions/
 /.pi/agent/extensions/pi-permission-system/logs/
+/.pi/agent/extensions/herdr-agent-state.ts
 !/.pi/agent/keybindings.json
 !/.pi/agent/mcp.json
 !/.pi/agent/models.json
