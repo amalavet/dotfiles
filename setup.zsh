@@ -161,11 +161,11 @@ fi
 
 # Apps
 # ----
-install_packages google-chrome docker-desktop
+install_packages google-chrome
 if [[ "$OSTYPE" == "linux-gnu"* ]]; then
-    install_packages slack-desktop googleworkspace-cli-bin
+    install_packages docker slack-desktop googleworkspace-cli-bin
 elif [[ "$OSTYPE" == "darwin"* ]]; then
-    install_packages slack googleworkspace-cli
+    install_packages docker-desktop slack googleworkspace-cli
 fi
 
 # Node.js / NPM / Yarn
