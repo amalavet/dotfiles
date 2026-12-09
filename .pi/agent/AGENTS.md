@@ -35,4 +35,5 @@ The number one principle: BE CONCISE. Verbosity is the death of understandabilit
 ## GitHub
 
 - For branches and PRs, follow the `new-prs` skill.
+- **Each branch tracks its own remote branch.** Push with a plain `git push` (git config sets the upstream to `origin/<branch>`). Never push with an explicit `src:dst` refspec, and never leave a branch tracking `origin/main` or nothing. If you find a branch that tracks the wrong remote branch or none, fix it with `git branch -u origin/<branch> <branch>`.
 - Never write or reply to comments, issues, or PRs unless I explicitly ask.
