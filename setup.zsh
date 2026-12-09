@@ -176,7 +176,11 @@ install_packages yarn
 
 # Pi
 # --
-npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+if [[ "$OSTYPE" == "linux-gnu"* ]]; then
+    install_packages pi-coding-agent-bin
+elif [[ "$OSTYPE" == "darwin"* ]]; then
+    npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+fi
 pi update --extensions
 
 # Ripwire (skills loaded via pi package in settings.json)
