@@ -1,6 +1,3 @@
-nvim/lazy-lock.json
-.config/nvim/lazy-lock.json
-/.claude/settings.local.json
 /.config/nvim/nvim-pack-lock.json
 /.config/alacritty/os.toml
 /emailscript.sh
@@ -29,6 +26,5 @@ nvim/lazy-lock.json
 !/.pi/agent/reply-guard.json
 !/.pi/agent/settings.json
 !/.pi/agent/skills/
-!/.pi/agent/tasks-config.json
 !/.pi/agent/transcript.json
 /.config/k9s/clusters
