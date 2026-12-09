@@ -43,8 +43,11 @@ return {
 						-- Bash
 						"bash-language-server",
 						"shfmt",
-						-- Terraform
+						-- Terraform / CUE / Jsonnet
 						"terraform-ls",
+						"terraform",
+						"cue",
+						"jsonnetfmt",
 					})
 				end,
 			})
