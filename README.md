@@ -132,7 +132,6 @@ The script asks before it installs all packages from [packages.txt](packages.txt
 That file records explicitly installed Arch packages. It is not a minimum dependency list.
 
 Use [setup.md](setup.md) for the remaining G14 hardware, graphics, boot, and Hyprland session steps.
-Install AeroSpace separately on macOS.
 Use the [keyd instructions](.config/keyd/README.md) to install the Linux keyboard service.
 Stow does not install files into `/etc/keyd`.
 

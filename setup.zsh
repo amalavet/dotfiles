@@ -151,10 +151,12 @@ elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
     fc-cache -fv >/dev/null
 fi
 
-# Karabiner-Elements
-# ------------------
+# Karabiner-Elements / AeroSpace
+# ------------------------------
 if [[ "$OSTYPE" == "darwin"* ]]; then
     install_packages karabiner-elements
+    brew tap nikitabobko/tap
+    install_packages aerospace
 fi
 
 # Apps
