@@ -219,7 +219,10 @@ install_packages rust
 # Herdr
 # -----
 curl -fsSL https://herdr.dev/install.sh | sh
-install_packages bun terminal-notifier
+install_packages bun
+if [[ "$OSTYPE" == "darwin"* ]]; then
+    install_packages terminal-notifier
+fi
 herdr plugin install willfish/herdr-navigator --yes
 herdr plugin install andrewchng/herdr-sessionizer --yes
 herdr plugin install zap0xfce2/herdr-pane-restart --yes
