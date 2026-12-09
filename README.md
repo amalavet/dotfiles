@@ -117,7 +117,7 @@ It uses Homebrew on macOS and `yay` on Arch Linux.
 It also creates Stow links, selects the Alacritty settings, and installs Pi and Herdr integrations.
 
 Review the script before use.
-It runs downloaded installers and changes your global Git editor to Neovim.
+It runs downloaded installers.
 On Arch, it can add the ASUS package repository and run a system upgrade.
 Arch requires `yay` and an initialized pacman keyring.
 

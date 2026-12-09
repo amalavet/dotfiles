@@ -43,9 +43,6 @@ alias vi="nvim"
 export EDITOR="nvim"
 # export PATH="$HOME/.local/bin/nvim-macos-arm64/bin:$PATH" # Uncomment if you have a custom nvim installation on macOS
 
-# Set default git editor to nvim
-git config --global core.editor "nvim"
-
 # Commands
 # --------
 source "$HOME/cmds.zsh"
