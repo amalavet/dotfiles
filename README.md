@@ -155,3 +155,4 @@ Run `:h` in Zsh to see all commands from [cmds.zsh](cmds.zsh).
 - Change Pi's model and packages in [settings.json](.pi/agent/settings.json). Review its [external tool connections](.pi/agent/mcp.json) before use. Use `/login` inside Pi to authenticate.
 - Use [.stow-local-ignore](.stow-local-ignore) to control link exclusions. Git ignore rules do not control Stow.
 - Stow links whole directories, so applications write runtime files into this repository. Use [.gitignore](.gitignore) to keep them out of Git.
+kdslfdsjfl
