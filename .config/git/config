@@ -2,7 +2,7 @@
 	hooksPath = ~/.config/git/hooks
 	editor = nvim
 [user]
-	name = Alejandro Malavet
+	name = amalavet
 	email = 61026152+amalavet@users.noreply.github.com
 	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBp4Y4vFH99F8zKFilTuBgtcBw+9uqxT88yQ4XfZT/Kk
 [gpg]
