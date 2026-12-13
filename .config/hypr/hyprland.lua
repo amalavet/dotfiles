@@ -105,6 +105,7 @@ hl.config({
 		force_default_wallpaper = 0,
 		disable_hyprland_logo = true,
 		enable_anr_dialog = false,
+		vrr = 2,
 	},
 
 	input = {
@@ -112,7 +113,8 @@ hl.config({
 		follow_mouse = 1,
 		repeat_delay = 200,
 		repeat_rate = 50,
-		sensitivity = -0.8,
+		sensitivity = 1,
+		accel_profile = "flat",
 		touchpad = {
 			scroll_factor = 0.2,
 			natural_scroll = false,
@@ -131,7 +133,7 @@ hl.config({
 })
 
 -- Per-device input overrides
-hl.device({ name = "asce1206:00-04f3:3315-touchpad", sensitivity = 0 })
+hl.device({ name = "asce1206:00-04f3:3315-touchpad", sensitivity = 0, accel_profile = "adaptive" })
 
 -- Layer rule for waybar blur
 hl.layer_rule({ match = { namespace = "notifications" }, blur = true })
