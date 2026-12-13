@@ -7,7 +7,11 @@ local mainMod = "SUPER"
 -- MONITOR
 ------------
 hl.monitor({ output = "DP-2", mode = "3440x1440@144", position = "0x0", scale = 1.0 })
-hl.monitor({ output = "eDP-1", mode = "2880x1800@120", position = "760x1440", scale = 1.5, bitdepth = 10, cm = "hdr", sdrbrightness = 1.2, sdrsaturation = 1.0 })
+local panel_sdr = 1.2
+local function panel()
+	hl.monitor({ output = "desc:Samsung Display Corp. ATNA40CU05-0", mode = "2880x1800@120", position = "760x1440", scale = 1.5, bitdepth = 10, cm = "hdr", supports_hdr = true, supports_wide_color = true, max_luminance = 616, sdr_max_luminance = 250, sdrbrightness = panel_sdr, sdrsaturation = 1.0 })
+end
+panel()
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1.5 })
 
 -------------------
@@ -16,7 +20,7 @@ hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1.5 })
 local ext = "HDMI-A-1" -- swap to "DP-2" for the ultrawide
 
 for i = 1, 5 do
-	hl.workspace_rule({ workspace = tostring(i), monitor = "eDP-1", persistent = true })
+	hl.workspace_rule({ workspace = tostring(i), monitor = "desc:Samsung Display Corp. ATNA40CU05-0", persistent = true })
 end
 for i = 6, 10 do
 	hl.workspace_rule({ workspace = tostring(i), monitor = ext, persistent = true })
@@ -74,7 +78,7 @@ hl.config({
 
 	decoration = {
 		rounding = 0,
-		rounding_power = 0,
+		rounding_power = 2,
 		active_opacity = 1.0,
 		inactive_opacity = 0.9,
 		blur = {
@@ -100,6 +104,7 @@ hl.config({
 	misc = {
 		force_default_wallpaper = 0,
 		disable_hyprland_logo = true,
+		enable_anr_dialog = false,
 	},
 
 	input = {
@@ -135,6 +140,7 @@ hl.layer_rule({ match = { namespace = "notifications" }, blur = true })
 -- WINDOW RULES
 -----------------
 hl.window_rule({ match = { class = ".*" }, suppress_event = "maximize" })
+hl.window_rule({ match = { class = ".*" }, idle_inhibit = "fullscreen" })
 hl.window_rule({
 	match = { class = "^$", title = "^$", xwayland = true, float = true, fullscreen = false, pin = false },
 	no_focus = true,
@@ -203,16 +209,13 @@ hl.bind(
 	hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),
 	{ repeating = true, locked = true }
 )
-hl.bind(
-	"XF86MonBrightnessUp",
-	hl.dsp.exec_cmd("brightnessctl -d amdgpu_bl1 -e4 -n2 set 5%+"),
-	{ repeating = true, locked = true }
-)
-hl.bind(
-	"XF86MonBrightnessDown",
-	hl.dsp.exec_cmd("brightnessctl -d amdgpu_bl1 -e4 -n2 set 5%-"),
-	{ repeating = true, locked = true }
-)
+local function brightness(step)
+	panel_sdr = math.max(0.2, math.min(2.4, panel_sdr + step))
+	panel()
+	hl.dispatch(hl.dsp.exec_cmd("brightnessctl -c backlight -e4 -n2 set " .. (step > 0 and "5%+" or "5%-")))
+end
+hl.bind("XF86MonBrightnessUp", function() brightness(0.1) end, { repeating = true, locked = true })
+hl.bind("XF86MonBrightnessDown", function() brightness(-0.1) end, { repeating = true, locked = true })
 
 -- Screenshot / record (mac-style)
 hl.bind("ALT + SHIFT + 3", hl.dsp.exec_cmd("hyprshot -m region --clipboard-only"))
