@@ -18,6 +18,8 @@ paint() {
     return 0
 }
 
+[[ $HERDR_PLUGIN_EVENT == pane.focused ]] || sleep 2
+
 : >>"$state/lock"
 zsystem flock "$state/lock"
 
@@ -32,11 +34,7 @@ fi
 
 [[ $HERDR_PLUGIN_EVENT == startup ]] && rm -f "$state"/tty-*
 
-panes=$(herdr pane list)
-tab=$(jq -r '.result.panes[] | select(.focused) | .tab_id' <<<"$panes")
-[[ -n "$tab" ]] || exit 0
-
-jq -r --arg tab "$tab" '.result.panes[] | select(.tab_id == $tab) | "\(.pane_id) \(.focused)"' <<<"$panes" |
+herdr pane list | jq -r '.result.panes[] | "\(.pane_id) \(.focused)"' |
 while read -r pane focused; do
     if [[ "$focused" == true ]]; then
         print -r -- "$pane" >"$state/focused"
