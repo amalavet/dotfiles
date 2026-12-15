@@ -2,7 +2,14 @@
   "providers": {
     "openai-codex": {
       "modelOverrides": {
-        "gpt-6.2-astra": { "contextWindow": 1050000 }
+        "gpt-6-astra": { "contextWindow": 922000 },
+        "gpt-6-luna": { "contextWindow": 922000 },
+        "gpt-6-sol": { "contextWindow": 922000 },
+        "gpt-6.1-sol": { "contextWindow": 922000 },
+        "gpt-6.1-terra": { "contextWindow": 922000 },
+        "gpt-6.2-astra": { "contextWindow": 922000 },
+        "gpt-6.2-sol": { "contextWindow": 922000 },
+        "gpt-6.3-astra": { "contextWindow": 922000 }
       }
     }
   }
