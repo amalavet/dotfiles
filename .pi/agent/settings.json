@@ -51,7 +51,7 @@
   "skills": [
     "~/GitHub/all-staff-skills/ui-engineering-library/grafana-ui-component-usage"
   ],
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.10.0",
   "terminal": {
     "hyperlinks": true,
     "showImages": false
@@ -66,9 +66,9 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
-    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "46.1.1",
+    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "52.0.0",
     "{\"source\":\"npm:@aliou/pi-processes\",\"scope\":\"user\"}": "0.14.0",
-    "{\"source\":\"npm:@nicknisi/pi-fast\",\"scope\":\"user\"}": "0.5.1"
+    "{\"source\":\"npm:@nicknisi/pi-fast\",\"scope\":\"user\"}": "0.5.3"
   },
   "warnings": {
     "anthropicExtraUsage": false
