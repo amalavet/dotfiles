@@ -1,0 +1,13 @@
+#!/bin/sh
+git config "remote.$1.url" >/dev/null || exit 0
+while read -r lref lsha rref _; do
+  case "$lsha" in *[!0]*) ;; *) continue ;; esac
+  case "$rref" in refs/heads/*) ;; *) continue ;; esac
+  [ "$lref" = HEAD ] && lref=$(git symbolic-ref -q HEAD)
+  if [ "$lref" != "$rref" ]; then
+    echo "pre-push: push ${rref#refs/heads/} only from the local branch of the same name, not from $lref" >&2
+    exit 1
+  fi
+  git config "branch.${rref#refs/heads/}.remote" "$1"
+  git config "branch.${rref#refs/heads/}.merge" "$rref"
+done

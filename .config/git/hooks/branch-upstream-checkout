@@ -1,0 +1,10 @@
+#!/bin/sh
+[ "$3" = 1 ] || exit 0
+git config remote.origin.url >/dev/null || exit 0
+b=$(git symbolic-ref -q --short HEAD) || exit 0
+r=$(git config "branch.$b.remote")
+m=$(git config "branch.$b.merge")
+[ -z "$m" ] || [ "$r/$m" = "origin/refs/heads/$b" ] && exit 0
+git config --unset "branch.$b.remote"
+git config --unset "branch.$b.merge"
+echo "post-checkout: removed upstream $r/${m#refs/heads/} from $b, git push sets origin/$b" >&2

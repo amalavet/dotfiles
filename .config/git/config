@@ -20,3 +20,15 @@
 	autoSetupMerge = simple
 [push]
 	autoSetupRemote = true
+[hook "branch-upstream-checkout"]
+	event = post-checkout
+	command = ~/.config/git/hooks/branch-upstream-checkout
+[hook "branch-upstream-push"]
+	event = pre-push
+	command = ~/.config/git/hooks/branch-upstream-push
+[hook "betterleaks-commit"]
+	event = pre-commit
+	command = ~/.config/git/hooks/betterleaks-commit
+[hook "betterleaks-push"]
+	event = pre-push
+	command = ~/.config/git/hooks/betterleaks-push
