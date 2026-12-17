@@ -125,6 +125,7 @@
       "git -C * stash *": "allow",
       "git -C * worktree *": "allow",
       "git -C * fetch *": "allow",
+      "git *push*--no-ver*": "deny",
 
       "gh *": "ask",
       "gh auth status *": "allow",
