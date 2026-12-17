@@ -1,4 +1,5 @@
 return {
+	{ src = "https://github.com/tpope/vim-fugitive" },
 	{
 		src = "https://github.com/tpope/vim-rhubarb",
 		config = function()
