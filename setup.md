@@ -193,6 +193,8 @@ yay -S input-remapper-git
 ```
 `piper` for DPI/profiles, `input-remapper-gtk` for keybinds/macros (enable Autoload per device).
 
+Gaming tuning (on AC): `sudo bash ~/dotfiles/g14/tune.sh`. Installs `g14/` files to `/` (amd-pstate 2 GHz fix, `LimitNICE=-15`, nvidia-powerd after asusd), masks power-profiles-daemon, sets asusd Manual profile: custom Performance fan curves, GPU 95 W + 25 W boost, CPU 55 W.
+
 ## 9. Pi
 
 - Run `pi` and use `/login` to authenticate.

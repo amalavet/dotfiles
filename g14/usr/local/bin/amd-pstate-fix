@@ -1,0 +1,20 @@
+#!/bin/sh
+STATUS=/sys/devices/system/cpu/amd_pstate/status
+CPU0=/sys/devices/system/cpu/cpu0/cpufreq
+
+[ "$1" = "--force" ] || [ "$(cat $CPU0/scaling_max_freq)" -lt "$(cat $CPU0/cpuinfo_max_freq)" ] || exit 0
+
+gov=$(cat $CPU0/scaling_governor)
+epp=$(cat $CPU0/energy_performance_preference)
+mode=$(cat $STATUS)
+[ "$mode" = guided ] && tmp=passive || tmp=guided
+
+echo "$tmp" > $STATUS
+sleep 1
+echo "$mode" > $STATUS
+
+for p in /sys/devices/system/cpu/cpufreq/policy*; do
+    echo "$gov" > "$p/scaling_governor"
+    echo "$epp" > "$p/energy_performance_preference" 2>/dev/null
+done
+echo "amd-pstate-fix: max $(cat $CPU0/scaling_max_freq), $gov/$epp"

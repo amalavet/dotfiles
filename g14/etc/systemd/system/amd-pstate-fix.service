@@ -1,0 +1,11 @@
+[Unit]
+Description=Lift the amd_pstate 2 GHz cap after asusd and power-profiles-daemon
+After=multi-user.target power-profiles-daemon.service asusd.service
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/sleep 5
+ExecStart=/usr/local/bin/amd-pstate-fix
+
+[Install]
+WantedBy=multi-user.target
