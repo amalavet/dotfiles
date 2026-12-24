@@ -23,6 +23,7 @@ _darcs
 # Custom
 .+\.sock
 keyboard
+g14
 setup.zsh
 setup.md
 wallpaper.jpg
