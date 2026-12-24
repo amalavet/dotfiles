@@ -8,10 +8,31 @@ local mainMod = "SUPER"
 ------------
 hl.monitor({ output = "DP-2", mode = "3440x1440@144", position = "0x0", scale = 1.0 })
 local panel_sdr = 1.2
+local tv_desc = "LG Electronics LG TV SSCR2"
+local function is_tv(m)
+	return m.description ~= nil and m.description:find(tv_desc, 1, true) ~= nil
+end
+local tv_on = false
+for _, m in ipairs(hl.get_monitors()) do
+	tv_on = tv_on or is_tv(m)
+end
 local function panel()
-	hl.monitor({ output = "desc:Samsung Display Corp. ATNA40CU05-0", mode = "2880x1800@120", position = "760x1440", scale = 1.5, bitdepth = 10, cm = "hdr", supports_hdr = true, supports_wide_color = true, max_luminance = 616, sdr_max_luminance = 250, sdrbrightness = panel_sdr, sdrsaturation = 1.0 })
+	hl.monitor({ output = "desc:Samsung Display Corp. ATNA40CU05-0", disabled = tv_on, mode = "2880x1800@120", position = "760x1440", scale = 1.5, bitdepth = 10, cm = "hdr", supports_hdr = true, supports_wide_color = true, max_luminance = 616, max_avg_luminance = 400, min_luminance = 0.0, sdr_min_luminance = 0.0, sdr_eotf = "gamma22", sdr_max_luminance = 250, sdrbrightness = panel_sdr, sdrsaturation = 1.0 })
 end
 panel()
+hl.on("monitor.added", function(m)
+	if is_tv(m) then
+		tv_on = true
+		panel()
+	end
+end)
+hl.on("monitor.removed", function(m)
+	if is_tv(m) then
+		tv_on = false
+		panel()
+	end
+end)
+hl.monitor({ output = "desc:LG Electronics LG TV SSCR2", mode = "2560x1440@119.88", position = "auto", scale = 1, bitdepth = 10, cm = "hdr" })
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1.5 })
 
 -------------------
