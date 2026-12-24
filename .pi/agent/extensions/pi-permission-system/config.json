@@ -9,8 +9,6 @@
     "external_directory": "allow",
     "path": {
       "*": "allow",
-      "*.env": "deny",
-      "*.env.*": "deny",
       "*.pem": "deny",
       "*.key": "deny",
       "*.p12": "deny",
