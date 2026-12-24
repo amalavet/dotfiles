@@ -66,9 +66,9 @@
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
-    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "52.0.0",
+    "{\"source\":\"npm:@gotgenes/pi-permission-system\",\"scope\":\"user\"}": "49.0.0",
     "{\"source\":\"npm:@aliou/pi-processes\",\"scope\":\"user\"}": "0.14.0",
-    "{\"source\":\"npm:@nicknisi/pi-fast\",\"scope\":\"user\"}": "0.5.3"
+    "{\"source\":\"npm:@nicknisi/pi-fast\",\"scope\":\"user\"}": "0.5.2"
   },
   "warnings": {
     "anthropicExtraUsage": false
