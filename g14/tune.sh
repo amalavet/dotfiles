@@ -17,7 +17,7 @@ udevadm control --reload
 
 echo "== services"
 systemctl mask --now power-profiles-daemon.service
-systemctl enable amd-pstate-fix.service amd-pstate-fix-resume.service nvidia-powerd.service
+systemctl enable amd-pstate-fix.service amd-pstate-fix-resume.service nvidia-powerd.service nvidia-powerd-after-asusd.service
 
 echo "== asusd: fan curves and tuning (Performance on AC)"
 a profile set -a Performance

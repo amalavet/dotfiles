@@ -1,0 +1,12 @@
+[Unit]
+Description=Restart nvidia-powerd after asusd so Dynamic Boost reads the firmware state (NVIDIA open-gpu-kernel-modules #966)
+After=asusd.service nvidia-powerd.service
+Wants=asusd.service
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/sleep 5
+ExecStart=/usr/bin/systemctl restart nvidia-powerd.service
+
+[Install]
+WantedBy=multi-user.target
